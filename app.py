@@ -6,13 +6,11 @@ from PIL import Image
 import openai
 from urllib.request import urlopen
 
-# ⚙️ Chargement de la clé API depuis .env
 load_dotenv()
 openai.api_key = os.getenv('OPENAI_API_KEY')
 
 app = Flask(__name__)
 
-# HTML embarqué (une seule page)
 HTML = '''
 <!DOCTYPE html>
 <html lang="fr">
@@ -46,7 +44,6 @@ HTML = '''
 </html>
 '''
 
-# Prompt de style préconfiguré
 BASE_PROMPT = (
     "A vintage-style travel poster illustration depicting a real scene from a photograph. "
     "Clean vector-style rendering, no texture or grain. Thin sharp lines and bold color blocks. "
@@ -57,6 +54,9 @@ BASE_PROMPT = (
 def index():
     if request.method == 'GET':
         return render_template_string(HTML)
+
+    if 'image' not in request.files:
+        return "Erreur : Aucune image reçue", 400
 
     file = request.files['image']
     l1 = request.form['line1'].upper()
@@ -92,4 +92,4 @@ def index():
     return send_file(io.BytesIO(data), mimetype='image/png', as_attachment=True, download_name='poster.png')
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=10000)
