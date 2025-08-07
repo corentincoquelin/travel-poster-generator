@@ -1,4 +1,4 @@
 flask
-openai
-pillow
-python-dotenv
+dotenv
+requests
+Pillow
